@@ -53,8 +53,8 @@ function exams(){
     const fileLabel=document.createElement("span");fileLabel.textContent=b.filename;fileLabel.title=b.filename;
     const rename=document.createElement("button");rename.textContent="Byt namn";rename.type="button";
     rename.onclick=()=>{if(busy)return;const value=prompt("Visningsnamn för "+b.filename,b.name);if(value===null)return;const n=uniqueName(value,b);if(!n)return;b.name=n;for(const r of b.rows)r[SOURCE]=n;exams();render()};
-    const close=document.createElement("button");close.textContent="Stäng";close.type="button";
-    close.onclick=()=>{if(busy)return;if(!confirm("Stäng backupen "+b.name+"?"))return;for(const r of b.rows)selected.delete(r);backups=backups.filter(x=>x!==b);rows=backups.flatMap(x=>x.rows);for(const k of [...expanded])if(k==="b:"+b.id||k.startsWith("e:"+b.id+":"))expanded.delete(k);exams();render();status("Backup stängd: "+b.name)};
+    const close=document.createElement("button");close.textContent="Ta bort";close.type="button";
+    close.onclick=()=>{if(busy)return;if(!confirm("Ta bort backupen "+b.name+" från arbetsytan? Originalfilen påverkas inte."))return;for(const r of b.rows)selected.delete(r);backups=backups.filter(x=>x!==b);rows=backups.flatMap(x=>x.rows);for(const k of [...expanded])if(k==="b:"+b.id||k.startsWith("e:"+b.id+":"))expanded.delete(k);exams();render();status("Backup borttagen från arbetsytan: "+b.name)};
     actions.append(fileLabel,rename,close);root.children.append(actions);
     for(const [value,items] of groups){
       const node=branch(root.children,"e:"+b.id+":"+value,value,items,Boolean(q)&&!roomMatch,false);
