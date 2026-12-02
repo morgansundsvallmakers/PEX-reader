@@ -66,3 +66,37 @@ $("#open").onclick=()=>$("#file").click();$("#file").onchange=e=>{load(e.target.
 function exportRows(all){if(busy)return;busy=true;buttons();status("Skapar Excel…");const cols=all?headers.map((_,i)=>i):visible;worker.postMessage({type:"export",payload:{headers:cols.map(i=>headers[i]),rows:(all?rows:filtered()).map(r=>cols.map(i=>r[i]))}})}
 $("#export").onclick=()=>exportRows(false);$("#exportAll").onclick=()=>exportRows(true);
 document.addEventListener("dragover",e=>{if(e.dataTransfer.types.includes("Files")){e.preventDefault();$("#drop").classList.add("drag")}});document.addEventListener("dragleave",e=>{if(!e.relatedTarget)$("#drop").classList.remove("drag")});document.addEventListener("drop",e=>{e.preventDefault();$("#drop").classList.remove("drag");if(e.dataTransfer.files.length===1)load(e.dataTransfer.files[0]);else status("Välj en fil åt gången.")});
+
+ // Resizable examination panel; only the preferred width is stored locally.
+ {
+   const main=$("#drop"),handle=$("#sidebarSplitter"),sidebar=main.querySelector("aside");
+   const key="pex-reader.sidebar-width";
+   let preferred=250,drag=null;
+   try{const saved=Number(localStorage.getItem(key));if(Number.isFinite(saved)&&saved>0)preferred=saved}catch{}
+   const limits=()=>{const w=main.clientWidth;return [Math.min(160,Math.floor(w*.4)),Math.max(Math.min(160,Math.floor(w*.4)),Math.min(800,Math.floor(w*.7),w-100))]};
+   function apply(){
+     const [min,max]=limits(),width=Math.round(Math.max(min,Math.min(max,preferred)));
+     main.style.setProperty("--sidebar-width",width+"px");
+     handle.setAttribute("aria-valuemin",String(min));
+     handle.setAttribute("aria-valuemax",String(max));
+     handle.setAttribute("aria-valuenow",String(width));
+   }
+   function save(){try{localStorage.setItem(key,String(preferred))}catch{}}
+   function change(width){const [min,max]=limits();preferred=Math.round(Math.max(min,Math.min(max,width)));apply()}
+   handle.addEventListener("pointerdown",e=>{
+     if(e.button!==0||drag)return;
+     e.preventDefault();handle.focus();
+     drag={id:e.pointerId,x:e.clientX,width:sidebar.getBoundingClientRect().width};
+     handle.setPointerCapture(e.pointerId);main.classList.add("resizing");
+   });
+   handle.addEventListener("pointermove",e=>{if(drag&&drag.id===e.pointerId)change(drag.width+e.clientX-drag.x)});
+   function finish(e){if(!drag||drag.id!==e.pointerId)return;drag=null;main.classList.remove("resizing");save()}
+   for(const event of ["pointerup","pointercancel","lostpointercapture"])handle.addEventListener(event,finish);
+   handle.addEventListener("keydown",e=>{
+     const width=sidebar.getBoundingClientRect().width,[min,max]=limits();
+     if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+     e.preventDefault();change(e.key==="Home"?min:e.key==="End"?max:width+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey?50:10));save();
+   });
+   handle.addEventListener("dblclick",()=>{preferred=250;apply();save()});
+   new ResizeObserver(apply).observe(main);apply();
+ }
