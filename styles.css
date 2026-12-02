@@ -2,3 +2,13 @@
 .exam-actions{display:flex;gap:6px;margin-top:8px}.exam-actions button{flex:1;padding:5px 8px}#examCount{font-size:12px;color:#596777;padding:7px 2px 0}.exam-choice{display:flex;align-items:flex-start;gap:8px;padding:7px 5px;border-radius:4px;cursor:pointer;overflow-wrap:anywhere}.exam-choice input{flex-shrink:0;margin:3px 0 0;accent-color:#3976aa}.exam-choice.active{background:#dce8f4}.exam-choice:hover{background:#e5edf5}.fixed-protocol{position:sticky;left:0;box-shadow:2px 0 3px #0001}td.fixed-protocol{background:white;z-index:1}th.fixed-protocol{z-index:3}th:not(.fixed-protocol){z-index:2}tr:nth-child(even) td.fixed-protocol{background:#f7f9fb}tr:hover td.fixed-protocol{background:#edf4fa}#choices label:has(input:disabled){color:#596777}
 
 .exam-line{display:flex;align-items:flex-start;gap:2px}.exam-line .exam-choice{flex:1;min-width:0}.exam-line .exam-toggle{width:24px;flex:0 0 24px;padding:7px 0;text-align:center;border:0;background:transparent}.exam-choice span{flex:1;min-width:0}.protocol-count{font-size:11px;color:#596777;white-space:nowrap;margin-top:3px}.protocol-children{margin:0 0 5px 25px;padding-left:7px;border-left:1px solid #ccd4dc}.protocol-children[hidden]{display:none}.protocol-choice{display:flex;align-items:flex-start;gap:7px;padding:5px 4px;font-size:12px;cursor:pointer;border-radius:3px;overflow-wrap:anywhere}.protocol-choice input{flex-shrink:0;margin:2px 0 0;accent-color:#3976aa}.protocol-choice.active{background:#e5edf5}.protocol-choice:hover{background:#dce8f4}
+
+main#drop{grid-template-columns:var(--sidebar-width,250px) 9px minmax(0,1fr)}
+#examSidebar{min-width:0;border-right:0}
+#examSidebar input#search{min-width:0;width:100%}
+#sidebarSplitter{position:relative;background:#e4e9ee;border-inline:1px solid #ccd4dc;cursor:col-resize;touch-action:none;outline-offset:-2px;z-index:4}
+#sidebarSplitter::after{content:"";position:absolute;top:50%;left:2px;right:2px;height:28px;transform:translateY(-50%);border-inline:1px solid #9aa8b7;border-radius:2px}
+#sidebarSplitter:hover,#sidebarSplitter:focus-visible,main.resizing #sidebarSplitter{background:#bdd5ec}
+main.resizing,main.resizing *{cursor:col-resize!important;user-select:none!important}
+.protocol-choice span{min-width:0}
+@media(max-width:700px){main#drop{grid-template-columns:var(--sidebar-width,145px) 9px minmax(0,1fr)}}
