@@ -124,7 +124,6 @@ worker.onmessage=({data})=>{
     const b={id:nextId++,name:pending.name,filename:pending.filename,rows:result.rows.map(r=>[...r,pending.name])};
     backups.push(b);rows=backups.flatMap(x=>x.rows);
     for(const r of b.rows)selected.add(r);
-    expanded.add("b:"+b.id);
     if(first){visible=[2,SOURCE,0,7,9,10,11,12,13,17,18,24];sort=null;$("#search").value="";$("#filter").value=""}
     batch.loaded++;pending=null;choices();exams();render();nextFile();
   }else if(data.type==="exported"){
