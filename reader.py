@@ -124,7 +124,7 @@ def read_backup(path, suffix):
         with zipfile.ZipFile(path) as z:
             candidates = [i for i in z.infolist() if not i.is_dir() and Path(i.filename).suffix.lower() in {".sqlite",".sqlite3",".db3"}]
             if len(candidates) != 1:
-                raise ValueError("Välj en backup med exakt en SQLite-databas. Äldre MDB stöds ännu inte i PEX Reader.")
+                raise ValueError("Välj en PEX-fil med exakt en SQLite-databas. Äldre MDB stöds ännu inte i PEX Reader.")
             if candidates[0].file_size > 512*1024*1024:
                 raise ValueError("Databasen är större än 512 MiB.")
             with z.open(candidates[0]) as source, open("/tmp/reader.sqlite","wb") as target:
